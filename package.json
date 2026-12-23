@@ -1,0 +1,15 @@
+{
+  "name": "voron-2.4-studio",
+  "version": "1.0.0",
+  "description": "Voron 2.4'ün ölçüsünü, kabinini, kafasını ve renklerini basmadan önce tarayıcıda gör",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
