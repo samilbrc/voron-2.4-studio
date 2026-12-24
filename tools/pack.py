@@ -195,7 +195,8 @@ def material(src, p, c):
     if src == "v24":
         if p.endswith("/SOLID") and re.search(r"(Side Panel|Top Panel|Front Door)[^/]*/SOLID", p): return "glass"
         if re.search(r"SHCS|BHCS|FHCS|[Ss]crew", p): return "screw"
-        if re.search(r"HFSB[^/]*/SOLID|90deg", p): return "alu"
+        if re.search(r"HFSB[^/]*/SOLID", p): return "profile"
+        if "90deg" in p: return "alu"
         if BELT.search(p) or re.search(r"6020|3-1609115|D2F_[FL]|KW10|CONN|GX-H15A|Filter Element|BSP|Rubber|NEMA.*Black", p): return "black"
         if "Raspberry Pi" in p or r in ((15, 102, 15), (68, 150, 72)): return "pcb"
         if "Flex Sheet" in p: return "pei"
@@ -322,6 +323,19 @@ for src, M0 in (("ab", AB), ("sb", SB)):
     add(src, load(src + ".pkl"), M0, HEAD)
 skirt = load("v24skirt.pkl")
 seq = lambda v: np.arange(len(v)).reshape(-1, 3)
+# strips that close the 6 mm slots, one on each side of every 20 x 20 profile, just below its surface
+for g, to in (("base", "slot"), ("b40", "slot40")):
+    for v, _, _, q, _ in out[(g, "profile")]:
+        lo, hi = v.min(0), v.max(0); c, s = (lo + hi) / 2, hi - lo; a = int(s.argmax())
+        if s[a] < 30 or max(abs(np.delete(s, a) - 20)) > 0.6: continue  # corner cubes, seam covers
+        for i in range(3):
+            if i == a: continue
+            for d in (-1, 1):
+                b = np.full(3, 2.9); b[a] = s[a] / 2 - 0.5; b[i] = 0.9
+                m = c.copy(); m[i] += d * 8.9
+                t = box(m - b, m + b)[0]
+                out[(to, "slot")].append((t, np.arange(len(t)).reshape(-1, 3), "", q, "slot"))
+
 P = {k: np.vstack([x[0] for x in L]) for k, L in out.items()}
 segs = [s for p in skirt["panels"] for s in p["seg"]]
 lo = np.min([p.min(0) for p in [*P.values(), *segs]], 0); hi = np.max([p.max(0) for p in [*P.values(), *segs]], 0)

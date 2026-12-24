@@ -24,6 +24,7 @@ Güncel bir Chrome, Edge, Firefox ya da Safari yeterlidir. Seçimlerin yalnızca
 | **Ekran** | Sol, orta ya da sağ |
 | **Alt etek** | Izgaralı eteği göster ya da gizle |
 | **Renk** | Ana rengi ve vurgu rengini seç. **Kapsamı seç** düğmesine basıp parçalara tıklayarak hangi parçanın hangi renge ait olduğunu belirle. Tek bir parçaya özel renk de verebilirsin. Camın arkasındaki parçalara da tıklanır. |
+| **Profiller** | Gümüş ya da siyah profil seç. Profil kanallarını renkli şeritle kapatıp şeridin rengini değiştirebilirsin. |
 
 ## Ölçüler nasıl hesaplanıyor?
 
@@ -46,6 +47,7 @@ Bu bir **ön izlemedir**, üretim çizimi değildir. Parça ya da panel kesmeden
 - 2.4r2'nin CAD dosyasında yalnızca Stealthburner vardır. Afterburner, X arabasındaki vida yerlerine göre yerleştirildi, gerçek yazıcıda denenmedi.
 - CAD'deki seçeneklerden Octopus anakart, filtreli elektrik girişi, 9 mm Z kayışı, 3 delikli kablo zinciri ve mikro anahtarlı XY yuvası gösterilir.
 - Filament borusunun yolu temsilidir, boyunu buradan ölçme. Kablolar çizilmez.
+- Kanal şeritleri 6 mm'lik kanallara göre bu proje için çizildi, bütün 20 × 20 profillerin dört yüzünde de gösterilir. Gerçekte bağlantı parçalarının, vidaların ve kabloların geldiği yerlerde kesmen gerekir.
 
 ## Geliştirmek
 
